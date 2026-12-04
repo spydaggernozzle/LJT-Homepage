@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#3b5998"/>
+  <circle cx="200" cy="160" r="80" fill="#ffffff" opacity="0.9"/>
+  <path d="M200 260c-70 0-120 40-120 90v50h240v-50c0-50-50-90-120-90z" fill="#ffffff" opacity="0.9"/>
+  <text x="200" y="185" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="bold" fill="#3b5998" text-anchor="middle">JL</text>
+</svg>
