@@ -18,3 +18,22 @@ jobs:
         run: bundle exec jekyll build --trace
         env:
           JEKYLL_ENV: production
+      - name: Inspect generated site
+        run: |
+          echo '--- generated pages ---'
+          find _site -maxdepth 2 -name '*.html' | sort
+          echo '--- index title ---'
+          grep -o '<title>[^<]*</title>' _site/index.html || true
+          echo '--- css link ---'
+          grep -o 'href="[^"]*main.css"' _site/index.html || true
+          echo '--- about keywords ---'
+          grep -c 'Junteng Liu' _site/index.html || true
+          grep -c 'SynLogic' _site/index.html || true
+          grep -c 'Zhiyuan Honor Scholarship' _site/index.html || true
+          grep -c 'MINIMAX' _site/index.html || true
+          echo '--- publications page ---'
+          grep -o '<title>[^<]*</title>' _site/publications/index.html || true
+          grep -o 'SynLogic[^<]*' _site/publications/index.html | head -2 || true
+          grep -o 'C-Eval[^<]*' _site/publications/index.html | head -2 || true
+          echo '--- publication pages ---'
+          find _site/publication -maxdepth 2 -name '*.html' | sort || true
